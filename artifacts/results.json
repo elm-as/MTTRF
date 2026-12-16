@@ -1,0 +1,227 @@
+{
+  "dataset": {
+    "raw_rows": 48204,
+    "hours_in_range": 52551
+  },
+  "audit": [
+    {
+      "check": "raw rows",
+      "value": 48204.0
+    },
+    {
+      "check": "rows repeating an hour already present",
+      "value": 7629.0
+    },
+    {
+      "check": "repeated hours with identical volume (%)",
+      "value": 100.0
+    },
+    {
+      "check": "hours in range",
+      "value": 52551.0
+    },
+    {
+      "check": "hours missing",
+      "value": 11976.0
+    },
+    {
+      "check": "temperature at 0 K",
+      "value": 10.0
+    },
+    {
+      "check": "rain over 100 mm in an hour",
+      "value": 1.0
+    },
+    {
+      "check": "rows with a holiday name (raw)",
+      "value": 61.0
+    },
+    {
+      "check": "hours on a holiday date (spread)",
+      "value": 1203.0
+    }
+  ],
+  "kpis": {
+    "mae_shuffled_raw_lgbm": 193.4,
+    "mae_final_year_lgbm": 215.1,
+    "mae_final_year_naive": 342.9,
+    "holiday_mae_flag_as_given": 402.9,
+    "holiday_mae_whole_day": 347.1
+  },
+  "scores": [
+    {
+      "setting": "Shuffled 5-fold, raw rows",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "LightGBM",
+      "hours": 44597.0,
+      "mae": 193.3934,
+      "wape_pct": 5.9572
+    },
+    {
+      "setting": "Shuffled 5-fold, raw rows",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "Same hour last week",
+      "hours": 44597.0,
+      "mae": 344.6304,
+      "wape_pct": 10.6159
+    },
+    {
+      "setting": "Shuffled 5-fold, unique hours",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "LightGBM",
+      "hours": 37519.0,
+      "mae": 202.2593,
+      "wape_pct": 6.1751
+    },
+    {
+      "setting": "Shuffled 5-fold, unique hours",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "Same hour last week",
+      "hours": 37519.0,
+      "mae": 336.9059,
+      "wape_pct": 10.286
+    },
+    {
+      "setting": "Train to Sep 2017, test final year",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "Same hour last week",
+      "hours": 8706.0,
+      "mae": 342.8805,
+      "wape_pct": 10.3019
+    },
+    {
+      "setting": "Train to Sep 2017, test final year",
+      "feature_set": "Calendar + lags, holiday as given",
+      "model": "LightGBM",
+      "hours": 8706.0,
+      "mae": 224.19,
+      "wape_pct": 6.7359
+    },
+    {
+      "setting": "Train to Sep 2017, test final year",
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "LightGBM",
+      "hours": 8706.0,
+      "mae": 215.0533,
+      "wape_pct": 6.4613
+    },
+    {
+      "setting": "Train to Sep 2017, test final year",
+      "feature_set": "Same + observed weather",
+      "model": "LightGBM",
+      "hours": 8706.0,
+      "mae": 211.0753,
+      "wape_pct": 6.3418
+    }
+  ],
+  "holiday_scores": [
+    {
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "Same hour last week",
+      "day_type": "Other day",
+      "hours": 8443.0,
+      "mae": 321.9187,
+      "wape_pct": 9.6044
+    },
+    {
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "Same hour last week",
+      "day_type": "Holiday",
+      "hours": 263.0,
+      "mae": 1015.8099,
+      "wape_pct": 39.4486
+    },
+    {
+      "feature_set": "Calendar + lags, holiday as given",
+      "model": "LightGBM",
+      "day_type": "Other day",
+      "hours": 8443.0,
+      "mae": 218.6229,
+      "wape_pct": 6.5226
+    },
+    {
+      "feature_set": "Calendar + lags, holiday as given",
+      "model": "LightGBM",
+      "day_type": "Holiday",
+      "hours": 263.0,
+      "mae": 402.9087,
+      "wape_pct": 15.6468
+    },
+    {
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "LightGBM",
+      "day_type": "Other day",
+      "hours": 8443.0,
+      "mae": 210.9397,
+      "wape_pct": 6.2934
+    },
+    {
+      "feature_set": "Calendar + lags, holiday whole day",
+      "model": "LightGBM",
+      "day_type": "Holiday",
+      "hours": 263.0,
+      "mae": 347.1076,
+      "wape_pct": 13.4798
+    },
+    {
+      "feature_set": "Same + observed weather",
+      "model": "LightGBM",
+      "day_type": "Other day",
+      "hours": 8443.0,
+      "mae": 207.0358,
+      "wape_pct": 6.1769
+    },
+    {
+      "feature_set": "Same + observed weather",
+      "model": "LightGBM",
+      "day_type": "Holiday",
+      "hours": 263.0,
+      "mae": 340.7519,
+      "wape_pct": 13.233
+    }
+  ],
+  "missing_by_year": [
+    {
+      "year": 2012,
+      "hours": 2175,
+      "missing": 72,
+      "missing_pct": 3.3103
+    },
+    {
+      "year": 2013,
+      "hours": 8760,
+      "missing": 1466,
+      "missing_pct": 16.7352
+    },
+    {
+      "year": 2014,
+      "hours": 8760,
+      "missing": 4259,
+      "missing_pct": 48.6187
+    },
+    {
+      "year": 2015,
+      "hours": 8760,
+      "missing": 5167,
+      "missing_pct": 58.984
+    },
+    {
+      "year": 2016,
+      "hours": 8784,
+      "missing": 946,
+      "missing_pct": 10.7696
+    },
+    {
+      "year": 2017,
+      "hours": 8760,
+      "missing": 47,
+      "missing_pct": 0.5365
+    },
+    {
+      "year": 2018,
+      "hours": 6552,
+      "missing": 19,
+      "missing_pct": 0.29
+    }
+  ]
+}
